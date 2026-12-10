@@ -47,7 +47,7 @@ mavenPublishing {
     coordinates("io.github.abdalrahmanalqaroot", project.name, project.version.toString())
     pom {
         name.set(project.name)
-        description.set("Spring Boot starter that auto-configures kotlin-claude-agent-sdk options and a session factory.")
+        description.set("Unofficial Spring Boot starter that auto-configures kotlin-claude-agent-sdk options and a session factory.")
         url.set("https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk")
         inceptionYear.set("2026")
         licenses {
