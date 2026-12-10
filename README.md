@@ -2,21 +2,13 @@
 
 Unofficial Kotlin client for the Claude Code CLI. Community project: not affiliated with, endorsed by or sponsored by Anthropic.
 
-Status: early and unofficial. Not affiliated with, endorsed by or sponsored by Anthropic. Pre-release `0.1.0`, not published; the API will change. Tested against Claude Code CLI 2.1.341 on 2026-12-10 (one real query, plus a fake CLI in the test suite). Written from the public, MIT-licensed Python SDK source; it does not reuse the TypeScript SDK.
+Status: early and unofficial. Not affiliated with, endorsed by or sponsored by Anthropic. Release `0.1.0`; the API may change. Tested against Claude Code CLI 2.1.341 on 2026-12-10 (one real query, plus a fake CLI in the test suite). Written from the public, MIT-licensed Python SDK source; it does not reuse the TypeScript SDK.
 
 Requires Claude Code installed and logged in (`npm install -g @anthropic-ai/claude-code`), JDK 21 and Kotlin 2.2. The library starts the `claude` CLI as a subprocess and speaks its `stream-json` protocol.
 
 ## Installation
 
-Not on Maven Central. Install from source:
-
-```
-git clone https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk.git
-cd kotlin-claude-agent-sdk
-./gradlew publishToMavenLocal
-```
-
-Then add `mavenLocal()` to your repositories and depend on it:
+Available on Maven Central. Gradle (Kotlin DSL):
 
 ```kotlin
 dependencies {
@@ -25,7 +17,32 @@ dependencies {
 }
 ```
 
+Maven:
+
+```xml
+<dependency>
+    <groupId>io.github.abdalrahmanalqaroot</groupId>
+    <artifactId>kotlin-claude-agent-sdk</artifactId>
+    <version>0.1.0</version>
+</dependency>
+<dependency>
+    <groupId>io.github.abdalrahmanalqaroot</groupId>
+    <artifactId>kotlin-claude-agent-sdk-spring-boot-starter</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
 The starter already depends on the library.
+
+Building from source is also possible:
+
+```
+git clone https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk.git
+cd kotlin-claude-agent-sdk
+./gradlew publishToMavenLocal
+```
+
+Then add `mavenLocal()` to your repositories.
 
 ## Example
 
