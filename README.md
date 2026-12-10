@@ -2,11 +2,21 @@
 
 Unofficial Kotlin client for the Claude Code CLI. Community project: not affiliated with, endorsed by or sponsored by Anthropic.
 
-Status: pre-release, `0.1.0`, not published. The API will change. Written from the public, MIT-licensed Python SDK source; it does not reuse the TypeScript SDK.
+Status: early and unofficial. Not affiliated with, endorsed by or sponsored by Anthropic. Pre-release `0.1.0`, not published; the API will change. Tested against Claude Code CLI 2.1.341 on 2026-12-10 (one real query, plus a fake CLI in the test suite). Written from the public, MIT-licensed Python SDK source; it does not reuse the TypeScript SDK.
 
 Requires Claude Code installed and logged in (`npm install -g @anthropic-ai/claude-code`), JDK 21 and Kotlin 2.2. The library starts the `claude` CLI as a subprocess and speaks its `stream-json` protocol.
 
 ## Installation
+
+Not on Maven Central. Install from source:
+
+```
+git clone https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk.git
+cd kotlin-claude-agent-sdk
+./gradlew publishToMavenLocal
+```
+
+Then add `mavenLocal()` to your repositories and depend on it:
 
 ```kotlin
 dependencies {
@@ -15,7 +25,7 @@ dependencies {
 }
 ```
 
-The starter already depends on the library. Not on Maven Central yet; build from source with `./gradlew publishToMavenLocal`.
+The starter already depends on the library.
 
 ## Example
 
@@ -98,7 +108,7 @@ claude:
 - Without a `systemPrompt`, the CLI is started with an empty system prompt, as the Python SDK does. Use `SystemPrompt.ClaudeCode(append = "...")` for the Claude Code prompt.
 - Setting `canUseTool` makes the library pass `--permission-prompt-tool stdio`.
 - `query()` closes the CLI after the first `ResultMessage`.
-- The control protocol is read from SDK source, not a formal specification, and can change with CLI releases. Tested against recorded stream-json from a fake CLI; check your CLI version before depending on it.
+- The control protocol is read from SDK source, not a formal specification, and can change with CLI releases. The test suite uses a fake CLI plus one recorded stream from a real CLI run (`src/test/resources/real_stream_haiku.jsonl`); check your CLI version before depending on it.
 
 ## Build
 
@@ -110,4 +120,4 @@ JDK 21 toolchain (foojay resolver included). Gradle 8.14.3 wrapper.
 
 ## License
 
-Apache-2.0.
+Apache License 2.0, see [LICENSE](LICENSE).

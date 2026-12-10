@@ -139,7 +139,8 @@ internal object MessageParser {
                     status = info.string("status") ?: "",
                     resetsAt = info.long("resetsAt"),
                     rateLimitType = info.string("rateLimitType"),
-                    utilization = info.double("utilization"),
+                    utilization = info.double("utilization")
+                        ?: info.string("rateLimitType")?.let { info.obj("unifiedWindows")?.obj(it)?.double("utilization") },
                     info = info,
                     uuid = data.string("uuid"),
                     sessionId = data.string("session_id"),
