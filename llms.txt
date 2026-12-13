@@ -1,0 +1,20 @@
+# kotlin-claude-agent-sdk
+
+> Unofficial Kotlin client for the Claude Code CLI, for JVM developers who want to run Claude Code agents from Kotlin. It starts the `claude` CLI as a subprocess and speaks its `stream-json` protocol, exposing results as a Kotlin `Flow`. Requires JDK 21, Kotlin 2.2 and Claude Code installed and logged in. Includes a Spring Boot starter. Release 0.1.0, early, API may change. Apache License 2.0. Community project, not affiliated with, endorsed by or sponsored by Anthropic.
+
+## Docs
+
+- [README](https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk/blob/main/README.md): overview, status and requirements
+- [Installation](https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk/blob/main/README.md#installation): Gradle and Maven coordinates on Maven Central
+- [Example](https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk/blob/main/README.md#example): streaming query with an in-process MCP tool and a permission callback
+- [Multi-turn sessions](https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk/blob/main/README.md#multi-turn-sessions): ClaudeClient usage
+- [Spring Boot](https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk/blob/main/README.md#spring-boot): starter configuration under `claude.agent.*`
+- [Features compared with the official SDKs](https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk/blob/main/README.md#features-compared-with-the-official-sdks): supported and not yet implemented features
+- [Behaviour notes](https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk/blob/main/README.md#behaviour-notes): system prompt, permissions, protocol caveats
+
+## Optional
+
+- [FAQ](https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk/blob/main/README.md#faq): common questions
+- [Source](https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk/tree/main/src): library source
+- [Spring Boot starter source](https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk/tree/main/kotlin-claude-agent-sdk-spring-boot-starter): starter module
+- [License](https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk/blob/main/LICENSE): Apache License 2.0
