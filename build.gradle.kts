@@ -39,7 +39,7 @@ mavenPublishing {
     pom {
         name.set(project.name)
         description.set("Unofficial Kotlin-native client for the Claude Code CLI: coroutines and Flow, typed messages, permission callbacks, hooks and in-process MCP tools.")
-        url.set("https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk")
+        url.set("https://abdalrahmanalqaroot.github.io/kotlin-claude-agent-sdk/")
         inceptionYear.set("2026")
         licenses {
             license {
