@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotlin SDK for Claude Code (unofficial) - kotlin-claude-agent-sdk</title>
+<meta name="description" content="Unofficial Kotlin client for the Claude Code CLI: run Claude Code agents from Kotlin with a Flow API. Not affiliated with Anthropic.">
+<link rel="canonical" href="https://abdalrahmanalqaroot.github.io/kotlin-claude-agent-sdk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kotlin SDK for Claude Code (unofficial) - kotlin-claude-agent-sdk">
+<meta property="og:description" content="Unofficial Kotlin client for the Claude Code CLI: run Claude Code agents from Kotlin with a Flow API. Not affiliated with Anthropic.">
+<meta property="og:url" content="https://abdalrahmanalqaroot.github.io/kotlin-claude-agent-sdk/">
+<meta property="og:site_name" content="kotlin-claude-agent-sdk">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "kotlin-claude-agent-sdk",
+  "description": "Unofficial Kotlin client for the Claude Code CLI. It starts the claude CLI as a subprocess and speaks its stream-json protocol, exposing results as a Kotlin Flow. Not affiliated with, endorsed by or sponsored by Anthropic.",
+  "codeRepository": "https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk",
+  "programmingLanguage": "Kotlin",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "url": "https://abdalrahmanalqaroot.github.io/kotlin-claude-agent-sdk/",
+  "author": {
+    "@type": "Person",
+    "name": "Abd Alrahman Qaroot"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a Kotlin SDK for Claude Code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, this is one, but it is unofficial and not affiliated with Anthropic. It is a Kotlin client that starts the Claude Code CLI as a subprocess and speaks its stream-json protocol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I run a Claude Code agent from Kotlin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Call query(prompt, ClaudeAgentOptions(...)), which returns a Flow<Message>; see the Example section. The Claude Code CLI must be installed and logged in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I add a custom tool for Claude in Kotlin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Define an in-process MCP tool with sdkMcpServer(\"calc\") { tool(\"add\", ...) { ... } } and register it through McpServerConfig.Sdk, as in the Example section."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I have a multi-turn conversation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use ClaudeClient: call connect(), then query(...) and receiveResponse() for each turn. See Multi-turn sessions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it with Spring Boot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, via kotlin-claude-agent-sdk-spring-boot-starter, configured under claude.agent.*. The starter is not part of the official SDKs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this compare to the official Claude Agent SDKs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The official SDKs are maintained by Anthropic; this project is not. It lacks some features (for example file rewind and session stores); see Features compared with the official SDKs."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#57606a;--code:#f3f4f6;--bd:#d0d7de;--lk:#0b57d0}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1318;--fg:#e6e9ee;--mut:#9aa4b0;--code:#1a2029;--bd:#2c3440;--lk:#7ab0ff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:48rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+a{color:var(--lk)}
+h1{font-size:1.9rem;margin:0 0 .5rem}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--bd);padding-bottom:.3rem}
+h3{margin-bottom:.2rem}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:6px;padding:1rem;overflow-x:auto;font-size:.85rem;line-height:1.45}
+code{background:var(--code);padding:.1em .3em;border-radius:4px;font-size:.9em}
+pre code{background:none;padding:0}
+.note{color:var(--mut)}
+nav ul{padding-left:1.2rem}
+</style>
+</head>
+<body>
+<main>
+<h1>kotlin-claude-agent-sdk</h1>
+<p><strong>Unofficial Kotlin SDK for Claude Code.</strong> Community project: not affiliated with, endorsed by or sponsored by Anthropic.</p>
+<p>An unofficial Kotlin client for the Claude Code CLI, for JVM developers who want to run Claude Code agents from Kotlin. It starts the <code>claude</code> CLI as a subprocess and speaks its <code>stream-json</code> protocol, exposing results as a Kotlin <code>Flow</code>. It requires Claude Code installed and logged in, JDK 21 and Kotlin 2.2, and includes a Spring Boot starter.</p>
+<p class="note">Status: early and unofficial. Release 0.1.0; the API may change. Tested against Claude Code CLI 2.1.341 on 2026-12-10 (one real query, plus a fake CLI in the test suite). Licensed under the Apache License 2.0.</p>
+<h2>Installation</h2>
+<p>Available on Maven Central. Gradle (Kotlin DSL):</p>
+<pre><code>dependencies {
+    implementation(&quot;io.github.abdalrahmanalqaroot:kotlin-claude-agent-sdk:0.1.0&quot;)
+    implementation(&quot;io.github.abdalrahmanalqaroot:kotlin-claude-agent-sdk-spring-boot-starter:0.1.0&quot;)
+}</code></pre>
+<p>The starter already depends on the library.</p>
+<h2>Example</h2>
+<pre><code>import io.github.abdalrahmanalqaroot.claudeagent.*
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.jsonPrimitive
+
+fun main() = runBlocking {
+    val calc = sdkMcpServer(&quot;calc&quot;) {
+        tool(&quot;add&quot;, &quot;Add two numbers&quot;, &quot;a&quot; to &quot;number&quot;, &quot;b&quot; to &quot;number&quot;) { args -&gt;
+            val sum = args.getValue(&quot;a&quot;).jsonPrimitive.content.toDouble() + args.getValue(&quot;b&quot;).jsonPrimitive.content.toDouble()
+            ToolResult.text(sum.toString())
+        }
+    }
+    val options = ClaudeAgentOptions(
+        allowedTools = listOf(&quot;mcp__calc__add&quot;),
+        mcpServers = mapOf(&quot;calc&quot; to McpServerConfig.Sdk(calc)),
+        canUseTool = { _, _, _ -&gt; PermissionResult.Allow() },
+    )
+    query(&quot;What is 2 + 3? Use the add tool.&quot;, options).collect { message -&gt;
+        when (message) {
+            is AssistantMessage -&gt; print(message.text)
+            is ResultMessage -&gt; println(&quot;\ncost: ${message.totalCostUsd}&quot;)
+            else -&gt; Unit
+        }
+    }
+}</code></pre>
+<h2>FAQ</h2>
+<h3>Is there a Kotlin SDK for Claude Code?</h3>
+<p>Yes, this is one, but it is unofficial and not affiliated with Anthropic. It is a Kotlin client that starts the Claude Code CLI as a subprocess and speaks its <code>stream-json</code> protocol.</p>
+<h3>How do I run a Claude Code agent from Kotlin?</h3>
+<p>Call <code>query(prompt, ClaudeAgentOptions(...))</code>, which returns a <code>Flow&amp;lt;Message&amp;gt;</code>; see the Example section. The Claude Code CLI must be installed and logged in.</p>
+<h3>How do I add a custom tool for Claude in Kotlin?</h3>
+<p>Define an in-process MCP tool with <code>sdkMcpServer("calc") { tool("add", ...) { ... } }</code> and register it through <code>McpServerConfig.Sdk</code>, as in the Example section.</p>
+<h3>How do I have a multi-turn conversation?</h3>
+<p>Use <code>ClaudeClient</code>: call <code>connect()</code>, then <code>query(...)</code> and <code>receiveResponse()</code> for each turn. See Multi-turn sessions.</p>
+<h3>Can I use it with Spring Boot?</h3>
+<p>Yes, via <code>kotlin-claude-agent-sdk-spring-boot-starter</code>, configured under <code>claude.agent.*</code>. The starter is not part of the official SDKs.</p>
+<h3>How does this compare to the official Claude Agent SDKs?</h3>
+<p>The official SDKs are maintained by Anthropic; this project is not. It lacks some features (for example file rewind and session stores); see Features compared with the official SDKs.</p>
+<h2>Links</h2>
+<nav><ul>
+<li><a href="https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk">GitHub repository and README</a></li>
+<li><a href="llms.txt">llms.txt</a></li>
+<li><a href="https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk">Package page: https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk</a></li>
+</ul></nav>
+</main>
+</body>
+</html>

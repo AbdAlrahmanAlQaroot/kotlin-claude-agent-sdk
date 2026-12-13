@@ -48,7 +48,7 @@ mavenPublishing {
     pom {
         name.set(project.name)
         description.set("Unofficial Spring Boot starter that auto-configures kotlin-claude-agent-sdk options and a session factory.")
-        url.set("https://github.com/AbdAlrahmanAlQaroot/kotlin-claude-agent-sdk")
+        url.set("https://abdalrahmanalqaroot.github.io/kotlin-claude-agent-sdk/")
         inceptionYear.set("2026")
         licenses {
             license {
