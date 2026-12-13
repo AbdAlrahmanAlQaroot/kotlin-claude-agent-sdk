@@ -135,6 +135,26 @@ claude:
 
 JDK 21 toolchain (foojay resolver included). Gradle 8.14.3 wrapper.
 
+## FAQ
+
+**Is there a Kotlin SDK for Claude Code?**
+Yes, this is one, but it is unofficial and not affiliated with Anthropic. It is a Kotlin client that starts the Claude Code CLI as a subprocess and speaks its `stream-json` protocol.
+
+**How do I run a Claude Code agent from Kotlin?**
+Call `query(prompt, ClaudeAgentOptions(...))`, which returns a `Flow<Message>`; see the Example section. The Claude Code CLI must be installed and logged in.
+
+**How do I add a custom tool for Claude in Kotlin?**
+Define an in-process MCP tool with `sdkMcpServer("calc") { tool("add", ...) { ... } }` and register it through `McpServerConfig.Sdk`, as in the Example section.
+
+**How do I have a multi-turn conversation?**
+Use `ClaudeClient`: call `connect()`, then `query(...)` and `receiveResponse()` for each turn. See Multi-turn sessions.
+
+**Can I use it with Spring Boot?**
+Yes, via `kotlin-claude-agent-sdk-spring-boot-starter`, configured under `claude.agent.*`. The starter is not part of the official SDKs.
+
+**How does this compare to the official Claude Agent SDKs?**
+The official SDKs are maintained by Anthropic; this project is not. It lacks some features (for example file rewind and session stores); see Features compared with the official SDKs.
+
 ## License
 
 Apache License 2.0, see [LICENSE](LICENSE).
